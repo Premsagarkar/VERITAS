@@ -1,6 +1,6 @@
 import asyncio
 import hashlib
-from typing import Optional
+from typing import Any, Optional
 
 from backend.app.core.config import settings
 from backend.app.core.database import SessionLocal
