@@ -134,5 +134,6 @@ jobs:
 
       - name: Build Android APK (Debug CI Artifact)
         run: |
+          set -o pipefail
           flutter pub get
-          flutter build apk --debug
+          flutter build apk --debug 2>&1 | tee /tmp/apk.log || { tail -n 15 /tmp/apk.log | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
