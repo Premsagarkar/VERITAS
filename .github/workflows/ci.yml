@@ -57,7 +57,7 @@ jobs:
           FIRESTORE_EMULATOR_HOST: "localhost:8080"
           FIREBASE_AUTH_EMULATOR_HOST: "localhost:9099"
           LLM_PROVIDER: mock
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
 
   flutter-checks:
     name: Flutter Analyze & Tests
