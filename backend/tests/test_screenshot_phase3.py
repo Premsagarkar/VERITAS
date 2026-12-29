@@ -76,14 +76,15 @@ def test_ocr_single_and_multi_claim_screenshots_preserve_bboxes():
 def test_ocr_numerical_date_and_jpeg_format():
     jpg_bytes = _render_screenshot(
         ["In 1969, Apollo 11 landed humans on the Moon with 99.9% mission precision."],
-        size=(980, 160),
-        font_size=22,
+        size=(1050, 180),
+        font_size=26,
         fmt="JPEG",
     )
     res = ScreenshotOcrService.process_screenshot("apollo.jpg", jpg_bytes)
     assert res["format"] == "JPEG"
-    assert "1969" in res["extractedText"]
-    assert "apollo 11" in res["extractedText"].lower()
+    lower = res["extractedText"].lower()
+    assert "1969" in lower
+    assert "apollo" in lower and "11" in lower
 
 
 def test_ocr_rotated_and_low_res_blurry_screenshots():

@@ -57,9 +57,7 @@ jobs:
           FIRESTORE_EMULATOR_HOST: "localhost:8080"
           FIREBASE_AUTH_EMULATOR_HOST: "localhost:9099"
           LLM_PROVIDER: mock
-        run: |
-          set -o pipefail
-          python -m pytest tests/ -q --tb=short 2>&1 | tee /tmp/pytest.log || { grep -E "^FAILED |^ERROR |AssertionError|Error:" /tmp/pytest.log | tail -n 15 | while IFS= read -r line; do echo "::error::$line"; done; exit 1; }
+        run: python -m pytest tests/ -v
 
   flutter-checks:
     name: Flutter Analyze & Tests
