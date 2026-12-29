@@ -1,0 +1,50 @@
+﻿VERITAS COMPLETE PROJECT AUDIT
+Date: 12/26/2026 17:00:18
+Project: C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+
+PASS: 34
+FAIL: 0
+WARN: 2
+
+
+CHECK                                                       STATUS DETAILS                                       
+-----                                                       ------ -------                                       
+Project file: backend\app\main.py                           PASS   Found                                         
+Project file: backend\app\core\security.py                  PASS   Found                                         
+Project file: backend\app\api\v1\endpoints\verifications.py PASS   Found                                         
+Project file: backend\requirements.txt                      PASS   Found                                         
+Project file: lib                                           PASS   Found                                         
+Project file: pubspec.yaml                                  PASS   Found                                         
+Project file: android                                       PASS   Found                                         
+Project file: test                                          PASS   Found                                         
+Backend health                                              PASS   Status=healthy; Environment=dev; Version=1.0.0
+OpenAPI document                                            PASS   26 registered paths                           
+API route: verifications                                    PASS   Route registered                              
+API route: profile                                          PASS   Route registered                              
+API route: documents                                        PASS   Route registered                              
+API route: reports                                          PASS   Route registered                              
+API route: jobs                                             PASS   Route registered                              
+API route: citations                                        PASS   Route registered                              
+API route: users                                            PASS   Route registered                              
+API route: analytics                                        PASS   Route registered                              
+API route: notifications                                    PASS   Route registered                              
+Verification request schema                                 PASS   Required text field exists                    
+Authenticated verification submission                       PASS   HTTP 202; job and verification IDs returned   
+Configuration: backend\.env                                 PASS   File exists                                   
+Configuration: backend\firebase-service-account.json        WARN   File not found at expected path               
+Configuration: backend\requirements.txt                     PASS   File exists                                   
+Configuration: pubspec.yaml                                 PASS   File exists                                   
+Environment variable: OPENAI_API_KEY                        PASS   Configured (value hidden)                     
+Environment variable: GEMINI_API_KEY                        PASS   Configured (value hidden)                     
+Environment variable: ANTHROPIC_API_KEY                     PASS   Configured (value hidden)                     
+Environment variable: TAVILY_API_KEY                        PASS   Configured (value hidden)                     
+Backend Python environment                                  PASS   Virtual environment found                     
+Backend pytest                                              PASS   Command completed successfully.               
+Flutter analyze                                             PASS   Command completed successfully.               
+Flutter tests                                               PASS   Command completed successfully.               
+Flutter Android debug APK build                             PASS   Command completed successfully.               
+Debug APK artifact                                          PASS   APK exists; size 209.66 MB                    
+Android emulator/device                                     WARN   No connected device                           
+
+
+

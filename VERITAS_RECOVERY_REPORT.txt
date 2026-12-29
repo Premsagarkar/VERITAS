@@ -1,0 +1,24 @@
+﻿VERITAS RECOVERY REPORT
+Date: 2026-12-26 18:10:09
+Project: C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+PASS: 13
+FAIL: 0
+WARN: 2
+VERDICT: NOT READY - FAILURES FOUND
+
+DETAILED RESULTS
+[PASS] Project directory - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+[PASS] Python virtual environment - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\backend\.venv\Scripts\python.exe
+[PASS] Uvicorn executable - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\backend\.venv\Scripts\uvicorn.exe
+[PASS] Backend file - backend\app\main.py
+[PASS] Backend file - backend\app\core\config.py
+[PASS] Backend file - backend\app\core\security.py
+[PASS] Backend startup attempt - Process started with PID 10156
+[PASS] Backend health endpoint - {"status":"healthy","environment":"dev","timestamp":"2026-12-26T12:40:06.335544+00:00","version":"1.0.0"}
+[PASS] Backend OpenAPI - Title: VERITAS Backend; Routes: 
+[PASS] ADB executable - C:\Users\Prem.C.Sagarkar\AppData\Local\Android\Sdk\platform-tools\adb.exe
+[PASS] Android emulator executable - C:\Users\Prem.C.Sagarkar\AppData\Local\Android\Sdk\emulator\emulator.exe
+[WARN] Android device connection - No connected Android device
+[PASS] Debug APK - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\build\app\outputs\flutter-apk\app-debug.apk (209.66 MB)
+[PASS] Git repository detected - C:/Users/Prem.C.Sagarkar/Desktop
+[WARN] Git repository boundary - VERITAS inherits a parent repository; no Git changes made

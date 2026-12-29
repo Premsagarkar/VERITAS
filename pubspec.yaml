@@ -1,0 +1,69 @@
+name: veritas
+description: "VERITAS - Evidence-backed AI Response Verification System"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+  shared_preferences: ^2.2.3
+  firebase_core: ^2.32.0
+  firebase_auth: ^4.19.7
+  cloud_firestore: ^4.17.5
+  dio: ^5.4.3+1
+  flutter_svg: ^2.0.10+1
+  flutter_native_splash: ^2.4.0
+  connectivity_plus: ^5.0.2
+  url_launcher: ^6.2.6
+  share_plus: ^9.0.0
+  path_provider: ^2.1.3
+  file_picker: ^8.0.3
+  image_picker: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/branding/app_icon.png"
+  adaptive_icon_background: "#0A192F"
+  adaptive_icon_foreground: "assets/branding/app_icon_foreground.png"
+  min_sdk_android: 21
+  notification_icon:
+    android: true
+    image_path: "assets/branding/notification_icon.png"
+
+flutter_native_splash:
+  color: "#0A192F"
+  image: "assets/branding/splash_logo.png"
+  android_12:
+    color: "#0A192F"
+    image: "assets/branding/splash_logo.png"
+    icon_background_color: "#0A192F"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/branding/
+    - assets/fonts/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito.ttf
+        - asset: assets/fonts/Nunito-Italic.ttf
+          style: italic

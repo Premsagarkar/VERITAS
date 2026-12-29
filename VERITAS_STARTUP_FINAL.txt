@@ -1,0 +1,37 @@
+﻿
+  12-26 18:23:03.132 D/nativeloader( 3810): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+  12-26 18:23:03.227 D/ApplicationLoaders( 3810): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+  12-26 18:23:03.227 D/ApplicationLoaders( 3810): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+  12-26 18:23:03.228 W/ziparchive( 3810): Unable to open '/data/app/~~oIj4RioF6owGA5x3n5f8Og==/com.veritas.app.veritas-VDkRispz27xvXB1hcprktg==/base.dm': No such file or directory
+  12-26 18:23:03.228 W/ziparchive( 3810): Unable to open '/data/app/~~oIj4RioF6owGA5x3n5f8Og==/com.veritas.app.veritas-VDkRispz27xvXB1hcprktg==/base.dm': No such file or directory
+> 12-26 18:23:03.252 W/ActivityTaskManager(  590): takeTaskSnapshot: taskId=31 not found or not visible
+  12-26 18:23:03.381 V/WindowManagerShell(  836): Transition animation finished (aborted=false), notifying core (#19) android.os.BinderProxy@b8ed433@0
+  12-26 18:23:03.383 V/WindowManager(  590): Finish Transition (#19): created at 12-26 18:23:02.963 collect-started=0.044ms request-sent=4.166ms started=6.845ms ready=63.661ms sent=67.395ms finished=419.215ms
+  12-26 18:23:03.390 V/WindowManagerShell(  836): Track 0 became idle
+  12-26 18:23:03.390 V/WindowManagerShell(  836): All active transition animations finished
+  12-26 18:23:03.399 W/UserManagerService(  590): Requested status bar icon for non-badged user 0
+  12-26 18:23:03.402 W/UserManagerService(  590): Requested status bar icon for non-badged user 0
+  12-26 18:23:03.405 D/VRI[NexusLauncherActivity]( 1136): visibilityChanged oldVisibility=true newVisibility=false
+  12-26 18:23:03.405 D/NexusLauncherModelDelegate( 1136): notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+  12-26 18:23:03.754 D/FileUtils(  590): Rounded bytes from 2593202176 to 4000000000
+  12-26 18:23:03.757 D/skia    ( 3810): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+  12-26 18:23:03.792 W/tas.app.veritas( 3810): type=1400 audit(0.0:52): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=19992 scontext=u:r:untrusted_app:s0:c209,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.veritas.app.veritas
+  12-26 18:23:03.815 I/EGL_emulation( 3810): Opening libGLESv1_CM_emulation.so
+  12-26 18:23:03.816 I/EGL_emulation( 3810): Opening libGLESv2_emulation.so
+> 12-26 18:23:03.841 I/flutter ( 3810): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+> 12-26 18:23:03.865 E/flutter ( 3810): [ERROR:flutter/runtime/dart_isolate.cc(146)] Could not prepare isolate.
+> 12-26 18:23:03.867 E/flutter ( 3810): [ERROR:flutter/runtime/runtime_controller.cc(576)] Could not create root isolate.
+> 12-26 18:23:03.867 E/flutter ( 3810): [ERROR:flutter/shell/common/shell.cc(799)] Could not launch engine with configuration.
+> 12-26 18:23:03.936 I/flutter ( 3810): The Dart VM service is listening on http://127.0.0.1:36751/aPIAEgEAYjg=/
+  12-26 18:23:03.956 D/nativeloader( 3810): Load /data/app/~~oIj4RioF6owGA5x3n5f8Og==/com.veritas.app.veritas-VDkRispz27xvXB1hcprktg==/base.apk!/lib/x86_64/libdartjni.so using ns clns-7 from class loader 
+(caller=/data/app/~~oIj4RioF6owGA5x3n5f8Og==/com.veritas.app.veritas-VDkRispz27xvXB1hcprktg==/base.apk!classes9.dex): ok
+  12-26 18:23:04.019 W/tas.app.veritas( 3810): Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (unsupported,test-api, reflection, allowed)
+  12-26 18:23:04.020 W/tas.app.veritas( 3810): Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (unsupported, reflection, allowed)
+  12-26 18:23:04.020 W/tas.app.veritas( 3810): Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (unsupported, reflection, allowed)
+  12-26 18:23:04.020 W/tas.app.veritas( 3810): Accessing hidden method Landroid/util/LongArray;->get(I)J (unsupported, reflection, allowed)
+  12-26 18:23:04.024 D/AccessibilityBridge( 3810): Setting not found: accessibility_display_inversion_enabled, using default: 0
+  12-26 18:23:04.031 D/FlutterRenderer( 3810): Width is zero. 0,0
+  12-26 18:23:04.042 W/HWUI    ( 3810): Unknown dataspace 0
+
+
+

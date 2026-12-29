@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "333836865924",
+    "project_id": "veritas-2f34f",
+    "storage_bucket": "veritas-2f34f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:333836865924:android:062a4f7d79687031670dd1",
+        "android_client_info": {
+          "package_name": "com.veritas.app.veritas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "333836865924-v4difqhf3qcaqa9cpc4dod8m78fnv8fa.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4pXM-iIu5ey4HIpfoGvMXcAOSsdUOyqw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "333836865924-v4difqhf3qcaqa9cpc4dod8m78fnv8fa.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

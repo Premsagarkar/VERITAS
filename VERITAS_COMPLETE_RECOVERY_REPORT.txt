@@ -1,0 +1,26 @@
+﻿VERITAS COMPLETE RECOVERY REPORT
+Date: 2026-12-26 18:11:45
+Project: C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+PASS: 16
+FAIL: 0
+WARN: 1
+VERDICT: REVIEW REQUIRED
+
+DETAILED RESULTS
+[PASS] Project directory - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+[PASS] Python environment - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\backend\.venv\Scripts\python.exe
+[PASS] Uvicorn executable - C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\backend\.venv\Scripts\uvicorn.exe
+[PASS] Backend file - backend\app\main.py
+[PASS] Backend file - backend\app\core\config.py
+[PASS] Backend file - backend\app\core\security.py
+[PASS] Existing backend - Already responding on port 8010
+[PASS] Backend health - {"status":"healthy","environment":"dev","timestamp":"2026-12-26T12:41:34.909174+00:00","version":"1.0.0"}
+[PASS] OpenAPI - Title: VERITAS Backend; Routes: 26
+[PASS] ADB - C:\Users\Prem.C.Sagarkar\AppData\Local\Android\Sdk\platform-tools\adb.exe
+[PASS] Emulator executable - C:\Users\Prem.C.Sagarkar\AppData\Local\Android\Sdk\emulator\emulator.exe
+[PASS] Emulator startup - Started AVD Pixel_7
+[PASS] Android ADB connection - Device connected
+[PASS] Android boot - Boot completed
+[PASS] VERITAS installed - package:/data/app/~~Xy8RgPYmBPAA6d0JuWl4VQ==/com.veritas.app.veritas-Sh6dSsuXYfnjm3dxxNoVWg==/base.apk
+[PASS] Debug APK - 209.66 MB
+[WARN] Git boundary - VERITAS inherits parent Desktop repository

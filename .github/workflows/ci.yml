@@ -1,0 +1,132 @@
+name: VERITAS CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  backend-checks:
+    name: Backend Lint, Security & Pytest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install System Dependencies (Tesseract & libmagic)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng libmagic1
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff black pip-audit pytest pytest-asyncio httpx
+          pip install -r requirements.txt
+
+      - name: Code Formatting Check (Black)
+        run: black --check app tests
+        continue-on-error: true
+
+      - name: Linter Check (Ruff)
+        run: ruff check app tests
+        continue-on-error: true
+
+      - name: Dependency Security Audit (pip-audit)
+        run: pip-audit -r requirements.txt --desc
+        continue-on-error: true
+
+      - name: Run Pytest Suite
+        env:
+          ENV: test
+          SECRET_KEY: test-secret-key-for-github-actions-ci-32chars
+          JWT_SECRET_KEY: test-jwt-secret-key-for-github-actions-ci
+          DATABASE_URL: sqlite+aiosqlite:///./test_ci.db
+          FIRESTORE_EMULATOR_HOST: "localhost:8080"
+          FIREBASE_AUTH_EMULATOR_HOST: "localhost:9099"
+          LLM_PROVIDER: mock
+        run: pytest tests/ -v
+
+  flutter-checks:
+    name: Flutter Analyze & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.x'
+          channel: 'stable'
+          cache: true
+
+      - name: Install Flutter Dependencies
+        run: flutter pub get
+
+      - name: Verify Dart Formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Run Flutter Analyzer
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run Flutter Unit & Widget Tests
+        run: flutter test --coverage
+
+  secret-scan:
+    name: Secret Leak Detection (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
+
+  docker-and-app-build:
+    name: Container & App Build Verification
+    needs: [backend-checks, flutter-checks]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Backend Docker Image
+        run: |
+          docker build -t veritas-backend:ci -f backend/Dockerfile .
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.x'
+          channel: 'stable'
+          cache: true
+
+      - name: Build Android APK (Debug CI Artifact)
+        run: |
+          flutter pub get
+          flutter build apk --debug

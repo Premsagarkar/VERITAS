@@ -1,0 +1,109 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+android/build/
+android/.gradle/
+.gradle/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Android Keystore and Signing Secrets (NEVER COMMIT)
+*.jks
+*.keystore
+key.properties
+android/key.properties
+android/app/key.properties
+
+# Environment and Secret Files
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+serviceAccountKey.json
+firebase-adminsdk*.json
+
+# Python & Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+backend/.ruff_cache/
+.coverage
+htmlcov/
+backend/venv/
+.venv/
+env/
+venv/
+ENV/
+alembic.ini.local
+
+backend/serviceAccountKey.json
+*serviceAccountKey*.json
+*firebase-adminsdk*.json
+backend/.env
+*.db
+
+# Additional Ignores (Node, OS, IDE, Temp, Logs)
+node_modules/
+Thumbs.db
+desktop.ini
+.vscode/
+*.swo
+*.bak
+*.tmp
+*.sqlite
+*.sqlite3
+logs/
+tmp/
+temp/
+.cache/
+veritas-*.log
+veritas-*.txt
+run.err.log
+run.out.log

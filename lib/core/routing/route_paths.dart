@@ -1,0 +1,29 @@
+class RoutePaths {
+  static const String splash = '/';
+  static const String onboarding = '/onboarding';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String verifyEmail = '/verify-email';
+  static const String forgotPassword = '/forgot-password';
+  static const String passwordResetConfirmation = '/password-reset-confirmation';
+  static const String dashboard = '/dashboard';
+  static const String profile = '/profile';
+  static const String changePassword = '/change-password';
+  static const String settings = '/settings';
+  static const String settingsAppearance = '/settings/appearance';
+  static const String settingsLanguage = '/settings/language';
+  static const String settingsNotifications = '/settings/notifications';
+  static const String settingsPrivacy = '/settings/privacy';
+  static const String settingsSecurity = '/settings/security';
+  static const String verify = '/verify';
+  static const String progress = '/progress';
+  static const String verificationResult = '/result';
+  static const String claimDetail = '/claim-detail';
+  static const String history = '/history';
+  static const String savedReports = '/saved';
+  static const String documentUpload = '/document-upload';
+  static const String ocrPreview = '/ocr-preview';
+  static const String citationVerify = '/citation-verify';
+  static const String assistant = '/assistant';
+  static const String admin = '/admin';
+}

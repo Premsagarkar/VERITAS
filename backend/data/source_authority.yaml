@@ -1,0 +1,108 @@
+government:
+  domains:
+    - gov
+    - mil
+    - who.int
+    - cdc.gov
+    - nih.gov
+    - fda.gov
+    - nasa.gov
+    - europa.eu
+    - ons.gov.uk
+    - noaa.gov
+    - un.org
+    - epa.gov
+  base_quality: 0.95
+  label: "Government Agency / International Public Body"
+
+scientific_organization:
+  domains:
+    - nature.com
+    - science.org
+    - cell.com
+    - ieee.org
+    - acm.org
+    - arxiv.org
+    - biorxiv.org
+    - ncbi.nlm.nih.gov
+    - pnas.org
+    - cern.ch
+    - plos.org
+    - sciencemag.org
+  base_quality: 0.95
+  label: "Leading Scientific Organization"
+
+university:
+  domains:
+    - edu
+    - ac.uk
+    - edu.au
+    - edu.cn
+    - mit.edu
+    - stanford.edu
+    - harvard.edu
+    - ox.ac.uk
+    - cam.ac.uk
+    - berkeley.edu
+    - cmu.edu
+  base_quality: 0.90
+  label: "Accredited Academic Institution"
+
+peer_reviewed_research:
+  domains:
+    - thelancet.com
+    - nejm.org
+    - springer.com
+    - sciencedirect.com
+    - wiley.com
+    - jamanetwork.com
+    - bmj.com
+    - plosone.org
+    - frontiersin.org
+    - crossref.org
+    - openalex.org
+  base_quality: 0.92
+  label: "Peer-Reviewed Scholarly Journal"
+
+reputable_news:
+  domains:
+    - reuters.com
+    - apnews.com
+    - bbc.com
+    - bbc.co.uk
+    - wsj.com
+    - ft.com
+    - bloomberg.com
+    - nytimes.com
+    - washingtonpost.com
+    - economist.com
+    - theguardian.com
+    - npr.org
+    - afp.com
+  base_quality: 0.82
+  label: "Reputable International News Organization"
+
+reference_encyclopedia:
+  domains:
+    - wikipedia.org
+    - britannica.com
+    - plato.stanford.edu
+  base_quality: 0.78
+  label: "Curated Reference & Encyclopedia"
+
+official_company:
+  domains:
+    - apple.com
+    - microsoft.com
+    - google.com
+    - amazon.com
+    - openai.com
+    - meta.com
+    - nvidia.com
+    - tesla.com
+  base_quality: 0.75
+  label: "Official Corporate Source"
+
+general_web:
+  base_quality: 0.40
+  label: "General Web Source"

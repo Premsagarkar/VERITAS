@@ -1,0 +1,88 @@
+﻿VERITAS FULL AUDIT
+Date: 12/26/2026 16:36:41
+Project: C:\Users\Prem.C.Sagarkar\Desktop\VERITAS
+Total: 77 | Passed: 65 | Failed: 1 | Warnings: 11
+
+
+Check                                  Status Details                                                                  
+-----                                  ------ -------                                                                  
+Project root                           PASS   C:\Users\Prem.C.Sagarkar\Desktop\VERITAS                                 
+Project file: pubspec.yaml             PASS   Found                                                                    
+Project file: README.md                PASS   Found                                                                    
+Project file: .gitignore               PASS   Found                                                                    
+Project file: .env.example             PASS   Found                                                                    
+Project file: firebase.json            PASS   Found                                                                    
+Project file: firestore.rules          PASS   Found                                                                    
+Project file: backend\requirements.txt PASS   Found                                                                    
+Project file: backend\app\main.py      PASS   Found                                                                    
+Project file: backend\tests            PASS   Found                                                                    
+Project file: lib                      PASS   Found                                                                    
+Project file: test                     PASS   Found                                                                    
+Project file: integration_test         PASS   Found                                                                    
+Project file: android                  PASS   Found                                                                    
+Project file: screenshots              PASS   Found                                                                    
+Python interpreter                     PASS   C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\backend\.venv\Scripts\python.exe
+Python version                         PASS   Command completed successfully                                           
+Backend syntax compilation             PASS   Command completed successfully                                           
+Python dependency integrity            PASS   Command completed successfully                                           
+Backend automated tests                PASS   Command completed successfully                                           
+Backend health port 8010               PASS   Health endpoint responded                                                
+API /docs                              WARN   Not available at this path                                               
+API /openapi.json                      WARN   Not available at this path                                               
+API /api/v1/docs                       PASS   HTTP 200                                                                 
+API /api/v1/openapi.json               PASS   HTTP 200                                                                 
+OpenAPI route discovery                PASS   26 routes discovered                                                     
+API route: verifications               PASS   Route discovered                                                         
+API route: jobs                        PASS   Route discovered                                                         
+API route: reports                     PASS   Route discovered                                                         
+API route: citations                   PASS   Route discovered                                                         
+API route: documents                   PASS   Route discovered                                                         
+API route: profile                     PASS   Route discovered                                                         
+Flutter SDK                            PASS   C:\src\flutter\bin\flutter.bat                                           
+Flutter version                        PASS   Command completed successfully                                           
+Flutter dependencies                   PASS   Command completed successfully                                           
+Flutter static analysis                PASS   Command completed successfully                                           
+Flutter automated tests                PASS   Command completed successfully                                           
+Flutter Android debug build            PASS   Command completed successfully                                           
+Android emulator                       WARN   No connected emulator/device                                             
+ADB backend forwarding                 WARN   No 8000/8010 reverse mapping                                             
+Provider key: GEMINI_API_KEY           PASS   Configured (value hidden)                                                
+Provider key: GROQ_API_KEY             WARN   Missing or placeholder                                                   
+Provider key: OPENAI_API_KEY           PASS   Configured (value hidden)                                                
+Provider key: ANTHROPIC_API_KEY        PASS   Configured (value hidden)                                                
+Provider key: TAVILY_API_KEY           PASS   Configured (value hidden)                                                
+Firebase configuration                 PASS   Found                                                                    
+Firestore security rules               PASS   Found                                                                    
+Firebase Admin credentials file        PASS   File exists; contents not displayed                                      
+Firestore ownership rule inspection    PASS   Auth UID and ownerId checks detected                                     
+Claim extraction                       PASS   Related source file found                                                
+Entity resolution                      PASS   Related source file found                                                
+Evidence retrieval                     PASS   Related source file found                                                
+Stance comparison                      PASS   Related source file found                                                
+Verdict engine                         PASS   Related source file found                                                
+Wikipedia integration                  PASS   Related source file found                                                
+OpenAlex integration                   PASS   Related source file found                                                
+Crossref integration                   PASS   Related source file found                                                
+PubMed integration                     PASS   Related source file found                                                
+Web search integration                 WARN   No matching source filename found; inspect manually                      
+Document processing                    PASS   Related source file found                                                
+OCR processing                         WARN   No matching source filename found; inspect manually                      
+PDF export                             WARN   No matching source filename found; inspect manually                      
+CSV export                             WARN   No matching source filename found; inspect manually                      
+JSON export                            WARN   No matching source filename found; inspect manually                      
+Rate limiting                          PASS   Related source file found                                                
+Audit logging                          PASS   Related source file found                                                
+Database models                        PASS   Related source file found                                                
+Alembic configuration                  PASS   Found                                                                    
+Alembic migrations folder              PASS   Found                                                                    
+Database models folder                 PASS   Found                                                                    
+Database URL configuration             PASS   DATABASE_URL present; value hidden                                       
+Git ignore                             PASS   Found                                                                    
+Backend Dockerfile                     PASS   Found                                                                    
+Deployment directory                   PASS   Found                                                                    
+Demo recording                         FAIL   Missing: C:\Users\Prem.C.Sagarkar\Desktop\VERITAS\demo\veritas-demo.mp4  
+Git repository                         WARN   No local .git directory                                                  
+README screenshots                     PASS   All 10 expected images found                                             
+
+
+

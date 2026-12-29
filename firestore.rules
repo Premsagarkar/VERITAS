@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.admin == true || 
+         request.auth.token.role == 'admin');
+    }
+
+    // 1. Users collection
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) && 
+        (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin', 'admin', 'userId', 'createdAt'])) || 
+        isAdmin();
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // 2. Verifications collection & subcollections
+    match /verifications/{verificationId} {
+      allow read: if (resource != null && 
+        (resource.data.ownerId == request.auth.uid || 
+         resource.data.userId == request.auth.uid)) || 
+        isAdmin();
+      
+      allow create: if isAuthenticated() && 
+        (request.resource.data.ownerId == request.auth.uid || 
+         request.resource.data.userId == request.auth.uid);
+      
+      allow update: if (resource != null &&
+        (resource.data.ownerId == request.auth.uid ||
+         resource.data.userId == request.auth.uid) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'status', 'verdict', 'overallVerdict', 'overallConfidence', 'confidence',
+          'claimCount', 'supportedCount', 'contradictedCount', 'unsupportedCount',
+          'evidenceCoverage', 'conflict', 'temporal', 'ownerId', 'userId'
+        ])) || isAdmin();
+
+      allow delete: if (resource != null &&
+        (resource.data.ownerId == request.auth.uid ||
+         resource.data.userId == request.auth.uid)) ||
+        isAdmin();
+
+      // Subcollection: Claims (server-written only)
+      match /claims/{claimId} {
+        allow read: if
+          get(/databases/$(database)/documents/verifications/$(verificationId)).data.ownerId == request.auth.uid ||
+          get(/databases/$(database)/documents/verifications/$(verificationId)).data.userId == request.auth.uid ||
+          isAdmin();
+        allow write: if false;
+      }
+
+      // Subcollection: Sources (server-written only)
+      match /sources/{sourceId} {
+        allow read: if
+          get(/databases/$(database)/documents/verifications/$(verificationId)).data.ownerId == request.auth.uid ||
+          get(/databases/$(database)/documents/verifications/$(verificationId)).data.userId == request.auth.uid ||
+          isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // 3. Jobs collection (Real-time progress listeners)
+    match /jobs/{jobId} {
+      // User can only read their own jobs; only Admin SDK can write server-side
+      allow read: if (resource != null && resource.data.userId == request.auth.uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // 4. Fallback Default Deny All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
