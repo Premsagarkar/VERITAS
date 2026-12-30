@@ -1,5 +1,6 @@
 import io
 import os
+import threading
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -24,6 +25,7 @@ class ScreenshotOcrService:
     """
 
     _ocr_instance: Optional[Any] = None
+    _ocr_lock = threading.Lock()
 
     @classmethod
     def get_ocr_engine(cls):
@@ -120,10 +122,13 @@ class ScreenshotOcrService:
 
     @staticmethod
     def _run_rapidocr(img: Image.Image) -> List[Dict[str, Any]]:
-        ocr = ScreenshotOcrService.get_ocr_engine()
-        rgb = img.convert("RGB")
-        arr = np.array(rgb)
-        result, _ = ocr(arr)
+        with ScreenshotOcrService._ocr_lock:
+            ocr = ScreenshotOcrService.get_ocr_engine()
+            rgb = img.convert("RGB")
+            rgb.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+            arr = np.asarray(rgb)
+            result, _ = ocr(arr)
+            del arr, rgb
         blocks: List[Dict[str, Any]] = []
         if not result:
             return blocks
