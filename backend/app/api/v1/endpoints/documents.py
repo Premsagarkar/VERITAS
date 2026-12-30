@@ -153,7 +153,12 @@ async def extract_screenshot_ocr(
         raise ValidationException("A filename is required for image uploads.")
 
     content = await file.read()
-    ocr_result = DocumentProcessor.validate_and_ocr_image(file.filename, content)
+    from starlette.concurrency import run_in_threadpool
+    ocr_result = await run_in_threadpool(
+        DocumentProcessor.validate_and_ocr_image,
+        file.filename,
+        content,
+    )
 
     # Log Audit Event
     client_ip = request.client.host if request.client else None
