@@ -125,7 +125,7 @@ class ScreenshotOcrService:
         with ScreenshotOcrService._ocr_lock:
             ocr = ScreenshotOcrService.get_ocr_engine()
             rgb = img.convert("RGB")
-            rgb.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+            rgb.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
             arr = np.asarray(rgb)
             result, _ = ocr(arr)
             del arr, rgb
